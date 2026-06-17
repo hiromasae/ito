@@ -10,9 +10,10 @@ export function Badge({ children, variant = 'cadence', className }: BadgeProps) 
   return (
     <span
       className={cn(
-        'inline-flex items-center text-xs font-medium rounded-full px-2.5 py-0.5',
-        variant === 'cadence' && 'bg-stone-100 text-stone-700',
-        variant === 'overdue' && 'bg-accent-light text-accent',
+        'relative inline-flex items-center text-xs font-medium rounded px-2.5 py-0.5 overflow-hidden',
+        'before:absolute before:inset-0 before:bg-gradient-to-b before:from-white/30 before:to-transparent before:pointer-events-none',
+        variant === 'cadence' && 'bg-stone-200 text-stone-800',
+        variant === 'overdue' && 'bg-urgent-light text-urgent',
         className,
       )}
     >

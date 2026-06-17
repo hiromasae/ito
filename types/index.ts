@@ -9,6 +9,7 @@ export interface Contact {
   context: string;
   cadence: Cadence;
   avatar_url?: string | null;
+  birthday?: string | null;
   created_at: string;
 }
 

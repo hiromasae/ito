@@ -23,12 +23,12 @@ function getInitials(name: string) {
 interface AvatarProps {
   name: string;
   avatarUrl?: string | null;
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | 'lg';
   className?: string;
 }
 
-const SIZE = { sm: 32, md: 40 } as const;
-const TEXT = { sm: '11px', md: '13px' } as const;
+const SIZE = { sm: 32, md: 40, lg: 64 } as const;
+const TEXT = { sm: '11px', md: '13px', lg: '20px' } as const;
 
 export function Avatar({ name, avatarUrl, size = 'sm', className }: AvatarProps) {
   const px = SIZE[size];

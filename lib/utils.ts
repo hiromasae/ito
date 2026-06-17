@@ -47,3 +47,36 @@ export function formatDaysSince(days: number): string {
   if (days < 60) return '1 month ago';
   return `${Math.floor(days / 30)} months ago`;
 }
+
+export function daysUntilBirthday(birthday: string): number {
+  const [month, day] = birthday.split('-').map(Number);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const thisYear = new Date(today.getFullYear(), month - 1, day);
+  const target = thisYear >= today ? thisYear : new Date(today.getFullYear() + 1, month - 1, day);
+  return Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+}
+
+export function isUpcomingBirthday(birthday: string | null | undefined, daysAhead = 7): boolean {
+  if (!birthday) return false;
+  const days = daysUntilBirthday(birthday);
+  return days >= 0 && days <= daysAhead;
+}
+
+export function daysUntilDue(cadence: Cadence, lastInteractionDate: string | null): number {
+  if (!lastInteractionDate) return -999;
+  return cadenceDays(cadence) - daysSince(lastInteractionDate);
+}
+
+export function isDueSoon(cadence: Cadence, lastInteractionDate: string | null, daysAhead = 7): boolean {
+  const days = daysUntilDue(cadence, lastInteractionDate);
+  return days > 0 && days <= daysAhead;
+}
+
+export function formatDate(dateStr: string): string {
+  return new Date(dateStr).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}

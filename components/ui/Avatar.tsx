@@ -1,12 +1,15 @@
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
+// Calm, warm identity colors — neutrals and Pine-family sages only.
+// Deliberately no coral/terracotta so avatars never compete with the
+// Coral "overdue" signal.
 const COLORS = [
-  { bg: '#e8e2d9', text: '#63544a' },
-  { bg: '#ddd4c4', text: '#4a3e37' },
-  { bg: '#f5e8df', text: '#a84f22' },
-  { bg: '#ede7db', text: '#7d6c5e' },
-  { bg: '#d6ccbf', text: '#332b26' },
+  { bg: '#e3ddd0', text: '#5e5646' },
+  { bg: '#d8cdb8', text: '#443e33' },
+  { bg: '#dcebe2', text: '#2f6b4f' },
+  { bg: '#efeae1', text: '#79705c' },
+  { bg: '#cfe3d6', text: '#24553e' },
 ];
 
 function getColor(name: string) {

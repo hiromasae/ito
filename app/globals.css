@@ -6,51 +6,51 @@
   --font-serif: var(--font-fraunces), Georgia, serif;
   --font-mono: var(--font-geist-mono), monospace;
 
-  /* Stone — blue-tinted neutrals */
-  --color-stone-50: #f0f7ff;
-  --color-stone-100: #e0effe;
-  --color-stone-200: #c4dffb;
-  --color-stone-300: #9ec8f8;
-  --color-stone-400: #70aaf2;
-  --color-stone-500: #4a8ce8;
-  --color-stone-600: #2f6fd4;
-  --color-stone-700: #2057b0;
-  --color-stone-800: #164088;
-  --color-stone-900: #0e2c63;
-  --color-stone-950: #071840;
+  /* Stone — warm greige neutrals */
+  --color-stone-50: #f7f5f0;
+  --color-stone-100: #efeae1;
+  --color-stone-200: #e3ddd0;
+  --color-stone-300: #d0c7b5;
+  --color-stone-400: #b4a892;
+  --color-stone-500: #968a73;
+  --color-stone-600: #79705c;
+  --color-stone-700: #5e5646;
+  --color-stone-800: #443e33;
+  --color-stone-900: #2b2720;
+  --color-stone-950: #1a1712;
 
-  /* Sand — sky-cream tones */
-  --color-sand-50: #f5f9ff;
-  --color-sand-100: #e8f2fe;
-  --color-sand-200: #cde2fc;
-  --color-sand-300: #a8ccf8;
-  --color-sand-400: #7cb2f2;
-  --color-sand-500: #5096ea;
+  /* Sand — warm cream tones */
+  --color-sand-50: #faf8f3;
+  --color-sand-100: #f3efe6;
+  --color-sand-200: #e7e0d2;
+  --color-sand-300: #d8cdb8;
+  --color-sand-400: #c2b294;
+  --color-sand-500: #a8997b;
 
   /* Ink */
-  --color-ink: #0d1f33;
-  --color-ink-muted: #3d5a7a;
-  --color-ink-faint: #7a9ab8;
+  --color-ink: #1a1816;
+  --color-ink-muted: #6f665b;
+  --color-ink-faint: #a39a8f;
 
-  /* Accent — bright sky blue */
-  --color-accent: #0ea5e9;
-  --color-accent-hover: #0284c7;
-  --color-accent-light: #e0f2fe;
+  /* Accent — Pine (calm primary) */
+  --color-accent: #2f6b4f;
+  --color-accent-hover: #245540;
+  --color-accent-light: #dcebe2;
 
-  /* Plum — indigo for active states */
-  --color-plum: #4f46e5;
-  --color-plum-hover: #3730a3;
-  --color-plum-light: #ede9fe;
+  /* Plum — deep pine for active states (kept in the Pine family) */
+  --color-plum: #24553e;
+  --color-plum-hover: #1b4030;
+  --color-plum-light: #cfe3d6;
 
-  /* Urgent */
-  --color-urgent: #dc2626;
-  --color-urgent-light: #fee2e2;
+  /* Urgent — Coral (reserved for overdue / needs-attention only) */
+  --color-urgent: #d9543f;
+  --color-urgent-light: #fce5df;
 
   /* Surface */
-  --color-surface-base: #f0f7ff;
+  --color-surface-base: #f7f5f0;
   --color-surface-raised: #ffffff;
-  --color-surface-sunken: #e0effe;
-  --color-surface-border: #bcd6f8;
+  --color-surface-sunken: #efeae1;
+  --color-surface-border: #e6e0d6;
 }
 
 body {
@@ -59,10 +59,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  background-color: #eaf4ff;
+  background-color: #f5f2ec;
   background-image:
-    linear-gradient(to bottom, #d6ecf9 0%, #eef8ff 50%, #f8fcff 100%),
-    radial-gradient(at 30% 20%, rgba(255, 255, 255, 0.40) 0px, transparent 45%);
+    linear-gradient(to bottom, #f1ece3 0%, #f7f4ef 50%, #faf8f4 100%),
+    radial-gradient(at 30% 20%, rgba(255, 255, 255, 0.45) 0px, transparent 45%);
   background-blend-mode: normal, screen;
   background-attachment: fixed;
 }
@@ -80,18 +80,18 @@ body::before {
 
 /* Frosted glass */
 .glass {
-  background-color: rgba(240, 247, 255, 0.55);
+  background-color: rgba(250, 248, 243, 0.55);
   background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 0%, transparent 55%);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow:
-    0 8px 32px rgba(13, 50, 100, 0.10),
+    0 8px 32px rgba(60, 50, 38, 0.10),
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .glass-button {
-  background-color: rgba(3, 105, 161, 0.90);
+  background-color: rgba(47, 107, 79, 0.92);
   background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 0%, transparent 50%);
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -99,12 +99,12 @@ body::before {
 }
 
 .glass-button:hover {
-  background-color: rgba(7, 89, 133, 0.92);
+  background-color: rgba(36, 85, 64, 0.94);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .glass-button:active {
-  background-color: rgba(2, 72, 118, 0.96);
+  background-color: rgba(27, 64, 48, 0.97);
   background-image: none;
   box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.40);
   transform: translateY(1px);
@@ -116,35 +116,75 @@ body::before {
 .card {
   transition: transform 150ms ease, box-shadow 150ms ease;
 }
+
+/* Reflective shine — tracks mouse position via --mx/--my CSS vars set from JS */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    200px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.45) 0%,
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 150ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.card-shine.is-shining::before {
+  opacity: 1;
+  transition: opacity 400ms ease;
+}
 .thread-card:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 8px 24px rgba(13, 50, 100, 0.14),
+    0 8px 24px rgba(60, 50, 38, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 @keyframes card-unfurl {
   from {
-    transform: scaleY(0);
+    grid-template-rows: 0fr;
     opacity: 0;
   }
   to {
-    transform: scaleY(1);
+    grid-template-rows: 1fr;
     opacity: 1;
   }
 }
 
+@keyframes card-furl {
+  from {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
 .card-unfurl {
-  transform-origin: top;
+  display: grid;
   animation: card-unfurl 300ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
+.card-furl {
+  display: grid;
+  animation: card-furl 220ms cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
 .glass-accent {
-  background-color: rgba(224, 242, 254, 0.6);
+  background-color: rgba(220, 235, 226, 0.6);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow:
-    0 8px 32px rgba(14, 165, 233, 0.15),
+    0 8px 32px rgba(47, 107, 79, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }

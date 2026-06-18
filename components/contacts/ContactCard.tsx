@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { cn, daysSince, formatDaysSince, isOverdue, isUpcomingBirthday, daysUntilBirthday } from '@/lib/utils';
 import { Avatar } from '@/components/ui/Avatar';
 import { ExpandedContactDetails } from './ExpandedContactDetails';
@@ -11,6 +12,24 @@ interface ContactCardProps {
 }
 
 export function ContactCard({ contact, isExpanded, onToggle }: ContactCardProps) {
+  const [showContent, setShowContent] = useState(isExpanded);
+  const [isClosing, setIsClosing] = useState(false);
+
+  useEffect(() => {
+    if (isExpanded) {
+      setShowContent(true);
+      setIsClosing(false);
+    } else if (showContent) {
+      setIsClosing(true);
+    }
+  }, [isExpanded]);
+
+  function handleAnimationEnd() {
+    if (isClosing) {
+      setShowContent(false);
+      setIsClosing(false);
+    }
+  }
   const lastDate = contact.lastInteraction?.interacted_at ?? null;
   const overdue = isOverdue(contact.cadence, lastDate);
   const days = lastDate ? daysSince(lastDate) : null;
@@ -19,12 +38,21 @@ export function ContactCard({ contact, isExpanded, onToggle }: ContactCardProps)
 
   return (
     <div
-      className={cn('rounded-md p-5 glass cursor-pointer card', !isExpanded && 'thread-card')}
+      className={cn('rounded-md p-5 glass cursor-pointer card', !isExpanded && 'thread-card card-shine')}
       onClick={onToggle}
       role="button"
       tabIndex={0}
       aria-expanded={isExpanded}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onToggle()}
+      onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        e.currentTarget.classList.add('is-shining');
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.classList.remove('is-shining');
+      }}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-3 min-w-0">
@@ -63,9 +91,15 @@ export function ContactCard({ contact, isExpanded, onToggle }: ContactCardProps)
         </div>
       </div>
 
-      {isExpanded && (
-        <div className="card-unfurl" onClick={(e) => e.stopPropagation()}>
-          <ExpandedContactDetails contact={contact} />
+      {showContent && (
+        <div
+          className={isClosing ? 'card-furl' : 'card-unfurl'}
+          onClick={(e) => e.stopPropagation()}
+          onAnimationEnd={handleAnimationEnd}
+        >
+          <div className="overflow-hidden">
+            <ExpandedContactDetails contact={contact} />
+          </div>
         </div>
       )}
     </div>

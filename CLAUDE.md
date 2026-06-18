@@ -1,8 +1,8 @@
-# Kin — Personal Relationship Manager
+# ito — Personal Relationship Manager
 
 ## Project Overview
 
-Kin is a minimal, warm web app that helps people maintain meaningful professional relationships by reminding them to reach out on a cadence they set. It is not a CRM. It is not a sales tool. It is a quiet, personal system for staying human with the people who matter to you professionally.
+ito is a minimal, warm web app that helps people maintain meaningful professional relationships by reminding them to reach out on a cadence they set. It is not a CRM. It is not a sales tool. It is a quiet, personal system for staying human with the people who matter to you professionally.
 
 ### Core Loop
 
@@ -300,7 +300,7 @@ Keep components focused. If a component needs more than ~120 lines, split it.
 
 ## Surface Texture and Depth
 
-Kin uses two subtle effects to give the UI a tactile, warm quality inspired by Craft.
+ito uses two subtle effects to give the UI a tactile, warm quality inspired by Craft.
 
 ### Glassmorphism
 
